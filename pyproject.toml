@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "x3kit"
+dynamic = ["version"]
+description = "Convert PDFs to EPUB and pictures to sleep screens for the Xteink X3 (CrossPoint firmware)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+dependencies = [
+    "pymupdf>=1.24",
+    "EbookLib>=0.18",
+    "Pillow>=10.0",
+    "pillow-heif>=0.13",
+]
+
+[project.urls]
+Homepage = "https://github.com/michaelyshung/x3kit"
+
+[project.optional-dependencies]
+# PySide6 can crash on exit with Python < 3.12 (same constraint as sheetfit).
+gui = ["PySide6>=6.6; python_version >= '3.12'"]
+test = ["pytest"]
+
+[project.scripts]
+x3kit = "x3kit.cli:main"
+
+[project.gui-scripts]
+x3kit-app = "x3kit.gui.app:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "x3kit.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
